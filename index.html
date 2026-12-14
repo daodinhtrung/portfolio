@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- [THAY THẾ]: Tiêu đề hiển thị trên tab trình duyệt -->
+    <title>Đào Đình Trung | Tech Portfolio</title>
+
+    <!-- Font chữ hỗ trợ tiếng Việt & font lập trình -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Thư viện Icon Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <!-- Liên kết file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Nền lưới công nghệ (Cyber Grid) -->
+    <div class="cyber-grid"></div>
+
+    <!-- ================= THANH ĐIỀU HƯỚNG (TOP NAVBAR) ================= -->
+    <header class="header">
+        <!-- [THAY THẾ]: Tên thương hiệu / Nickname góc trái -->
+        <a href="#about" class="logo">&lt;DEV<span>.PORTFOLIO</span>/&gt;</a>
+
+        <nav class="navbar" id="navbar">
+            <a href="#about" class="nav-link active">Giới thiệu</a>
+            <a href="#skills" class="nav-link">Nghiệp vụ</a>
+            <a href="#cv" class="nav-link">CV</a>
+            <a href="#hobbies" class="nav-link">Sở thích</a>
+            <a href="#contact" class="nav-link">Liên hệ</a>
+        </nav>
+
+        <div class="header-controls">
+            <!-- Nút bật/tắt chế độ nền Đen / Trắng -->
+            <button id="theme-toggle" class="icon-btn" title="Đổi giao diện Sáng / Tối" aria-label="Toggle Theme">
+                <i class='bx bx-sun' id="theme-icon"></i>
+            </button>
+            <!-- Nút mở menu trên điện thoại -->
+            <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Open Menu">
+                <i class='bx bx-menu'></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Thanh chấm chỉ báo trang hiện tại bên cạnh phải -->
+    <div class="page-dots">
+        <a href="#about" class="dot active" data-target="about" title="Giới thiệu"></a>
+        <a href="#skills" class="dot" data-target="skills" title="Nghiệp vụ"></a>
+        <a href="#cv" class="dot" data-target="cv" title="CV"></a>
+        <a href="#hobbies" class="dot" data-target="hobbies" title="Sở thích"></a>
+        <a href="#contact" class="dot" data-target="contact" title="Liên hệ"></a>
+    </div>
+
+    <!-- ================= KHUNG CUỘN TỪNG TRANG (FULL-PAGE SNAP) ================= -->
+    <main class="snap-container" id="snap-container">
+
+        <!-- TRANG 1: GIỚI THIỆU BẢN THÂN -->
+        <section class="page-section" id="about">
+            <div class="container hero-grid">
+                <div class="hero-text reveal-item" style="--delay: 0.1s;">
+                    <span class="tech-badge"><i class='bx bx-terminal'></i> SYSTEM // ONLINE</span>
+                    
+                    <!-- [THAY THẾ]: Họ và tên của bạn -->
+                    <h1 class="hero-title">Xin chào, tôi là <br><span class="neon-text">Đào Đình Trung</span></h1>
+                    
+                    <!-- [THAY THẾ]: Chức danh / Định hướng công nghệ -->
+                    <p class="hero-role">&gt; Software Engineer &bull; Back-End &bull; Front-End &bull; AI</p>
+                    
+                    <!-- [THAY THẾ]: Vài dòng giới thiệu về bản thân bạn -->
+                    <p class="hero-desc">
+                        Tôi là một người đam mê công nghệ, yêu thích việc xây dựng các hệ thống phần mềm hiệu năng cao, 
+                        giao diện trực quan và ứng dụng trí tuệ nhân tạo vào giải quyết các bài toán thực tế.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#skills" class="btn-neon primary">Khám phá nghiệp vụ</a>
+                        <a href="#cv" class="btn-neon outline">Xem CV của tôi</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal-item" style="--delay: 0.25s;">
+                    <div class="avatar-frame neon-card">
+                        <!-- [THAY THẾ]: Đường dẫn ảnh đại diện của bạn (ví dụ: images/avatar.jpg) -->
+                        <img src="images/avt2.JPEG" alt="Ảnh đại diện">
+                        <div class="frame-corner top-left"></div>
+                        <div class="frame-corner bottom-right"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANG 2: MỘT VÀI NGHIỆP VỤ (SKILLS) -->
+        <section class="page-section" id="skills">
+            <div class="container">
+                <div class="section-header reveal-item" style="--delay: 0.05s;">
+                    <span class="section-tag">01 // EXPERTISE</span>
+                    <h2 class="section-title">Nghiệp vụ <span class="neon-text">Chuyên môn</span></h2>
+                </div>
+
+                <div class="cards-grid cols-4">
+                    <!-- [THAY THẾ]: Nghiệp vụ 1 - Back-End -->
+                    <div class="neon-card reveal-item" style="--delay: 0.15s;">
+                        <div class="card-icon"><i class='bx bx-server'></i></div>
+                        <h3>Back-End</h3>
+                        <p>Thiết kế kiến trúc hệ thống, xây dựng RESTful API, xử lý cơ sở dữ liệu và tối ưu hiệu năng máy chủ.</p>
+                        <div class="tech-tags">
+                            <span>Java / Spring Boot</span>
+                            <span>MySQL / Oracle</span>
+                            <span>REST API</span>
+                        </div>
+                    </div>
+
+                    <!-- [THAY THẾ]: Nghiệp vụ 2 - Front-End -->
+                    <div class="neon-card reveal-item" style="--delay: 0.25s;">
+                        <div class="card-icon"><i class='bx bx-code-block'></i></div>
+                        <h3>Front-End</h3>
+                        <p>Phát triển giao diện web hiện đại, tương thích đa thiết bị (Responsive) và tối ưu trải nghiệm người dùng.</p>
+                        <div class="tech-tags">
+                            <span>HTML / CSS</span>
+                            <span>JavaScript</span>
+                            <span>React</span>
+                        </div>
+                    </div>
+
+                    <!-- [THAY THẾ]: Nghiệp vụ 3 - AI -->
+                    <div class="neon-card reveal-item" style="--delay: 0.35s;">
+                        <div class="card-icon"><i class='bx bx-brain'></i></div>
+                        <h3>Artificial Intelligence</h3>
+                        <p>Huấn luyện mô hình học máy phân loại dữ liệu, đánh giá hiệu năng và tích hợp AI vào ứng dụng.</p>
+                        <div class="tech-tags">
+                            <span>Python</span>
+                            <span>Scikit-Learn / XGBoost</span>
+                            <span>Machine Learning</span>
+                        </div>
+                    </div>
+
+                    <!-- [THAY THẾ]: Nghiệp vụ 4 - Tùy chỉnh thêm -->
+                    <div class="neon-card reveal-item" style="--delay: 0.45s;">
+                        <div class="card-icon"><i class='bx bx-chip'></i></div>
+                        <h3>IoT &amp; Hệ thống</h3>
+                        <p>Lập trình vi điều khiển, thu thập dữ liệu cảm biến thời gian thực và cảnh báo tự động.</p>
+                        <div class="tech-tags">
+                            <span>C / C++</span>
+                            <span>ESP8266 / STM32</span>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANG 3: CV CÁ NHÂN (GIỮ NGUYÊN NỘI DUNG CŨ + BỔ SUNG TÓM TẮT CV MỚI) -->
+        <section class="page-section" id="cv">
+            <div class="container cv-container">
+                <div class="section-header cv-header-row reveal-item" style="--delay: 0.05s;">
+                    <div>
+                        <span class="section-tag">02 // CURRICULUM VITAE</span>
+                        <h2 class="section-title">Hồ sơ &amp; <span class="neon-text">Kinh nghiệm (CV)</span></h2>
+                    </div>
+                    <!-- [THAY THẾ]: Đặt file CV PDF vào thư mục dự án (ví dụ: files/CV-DaoDinhTrung.pdf) -->
+                    <a href="files/CV.docx" download class="btn-neon primary cv-download-btn">
+                        <i class='bx bx-download'></i> Tải bản CV (PDF)
+                    </a>
+                </div>
+
+                <!-- PHẦN BỔ SUNG: TÓM TẮT CHUYÊN MÔN -->
+                <div class="neon-card cv-summary-box reveal-item" style="--delay: 0.1s;">
+                    <div class="cv-summary-head">
+                        <span class="cv-role-badge"><i class='bx bx-badge-check'></i> Kỹ sư Fullstack (Java) &amp; AI (Middle Level)</span>
+                        <span class="cv-exp-badge">&gt; 2.5 năm kinh nghiệm thực tế</span>
+                    </div>
+                    <p>
+                        Kỹ sư Fullstack với hơn 2.5 năm kinh nghiệm làm việc thực tế tại các công ty Outsource/Product, tập trung phát triển hệ thống doanh nghiệp sử dụng 
+                        <strong>Java Spring Boot</strong> và <strong>ReactJS</strong>. Có khả năng đảm nhiệm linh hoạt cả Frontend, Backend và xử lý các bài toán tích hợp AI 
+                        (<strong>Computer Vision</strong>); nắm vững tư duy thiết kế kiến trúc hệ thống, tối ưu hóa Database và áp dụng quy trình Agile/Scrum chặt chẽ.
+                    </p>
+                </div>
+
+                <div class="cv-grid">
+                    <!-- CỘT TRÁI: QUÁ TRÌNH HỌC TẬP & KINH NGHIỆM -->
+                    <div class="neon-card cv-timeline-card reveal-item" style="--delay: 0.15s;">
+                        <h3 class="cv-block-title"><i class='bx bx-briefcase-alt-2'></i> Kinh nghiệm &amp; Học vấn</h3>
+                        
+                        <div class="timeline">
+                            <!-- MỤC BỔ SUNG 1: NDK SOFTWARE -->
+                            <div class="timeline-item">
+                                <span class="timeline-date">01/2025 — Hiện tại</span>
+                                <h4>Java Fullstack Developer</h4>
+                                <p class="timeline-org">Công ty TNHH NDK Software</p>
+                                <p class="timeline-desc">
+                                    Phát triển hệ thống ERP quản trị chuỗi cung ứng &amp; kho vận (Team 8 người). Xây dựng bảo mật phân quyền RBAC bằng Spring Security + JWT, 
+                                    Dashboard ReactJS, viết tài liệu Swagger API và tối ưu Index/N+1 Query giúp giảm thời gian xuất báo cáo cuối tháng từ 30s xuống dưới 3s.
+                                </p>
+                            </div>
+
+                            <!-- MỤC BỔ SUNG 2: RIKKEISOFT -->
+                            <div class="timeline-item">
+                                <span class="timeline-date">05/2023 — 12/2024</span>
+                                <h4>Backend &amp; AI Engineer</h4>
+                                <p class="timeline-org">Công ty Cổ phần Công nghệ Rikkeisoft</p>
+                                <p class="timeline-desc">
+                                    Phát triển nền tảng Omnichannel CRM (Spring Boot, MySQL, WebSocket, Java Mail Sender) và hệ thống AI phân tích hình ảnh lỗi sản phẩm trên băng chuyền 24/7 
+                                    (Python, YOLOv8, OpenCV, FastAPI).
+                                </p>
+                            </div>
+
+                            <!-- MỤC ĐÃ CÓ TỪ ĐẦU 1 -->
+                            <div class="timeline-item">
+                                <span class="timeline-date">02/2026 — Hiện tại</span>
+                                <h4>Back-End Developer Intern</h4>
+                                <p class="timeline-org">Tên Công Ty / Tổ Chức</p>
+                                <p class="timeline-desc">Phát triển và kiểm thử RESTful API với Java Spring Boot, thiết kế cơ sở dữ liệu MySQL và tối ưu luồng xử lý nghiệp vụ.</p>
+                            </div>
+
+                            <!-- MỤC BỔ SUNG 3: HỌC VẤN -->
+                            <div class="timeline-item">
+                                <span class="timeline-date">Đại học</span>
+                                <h4>Cử nhân Tin học và Kỹ thuật Máy tính</h4>
+                                <p class="timeline-org">Trường Quốc tế - Đại học Quốc gia Hà Nội</p>
+                                <p class="timeline-desc">Đào tạo chuyên sâu về khoa học máy tính, kỹ thuật phần mềm, hệ thống thông tin và ứng dụng trí tuệ nhân tạo.</p>
+                            </div>
+
+                            <!-- MỤC ĐÃ CÓ TỪ ĐẦU 2 -->
+                            <div class="timeline-item">
+                                <span class="timeline-date">2023 — 2027</span>
+                                <h4>Sinh viên Công nghệ Thông tin / Hệ thống</h4>
+                                <p class="timeline-org">Tên Trường Đại Học của bạn</p>
+                                <p class="timeline-desc">Tập trung vào lập trình hướng đối tượng, kiến trúc phần mềm, hệ thống nhúng IoT và học máy ứng dụng.</p>
+                            </div>
+
+                            <!-- MỤC ĐÃ CÓ TỪ ĐẦU 3 -->
+                            <div class="timeline-item">
+                                <span class="timeline-date">2025 — 2026</span>
+                                <h4>Nghiên cứu &amp; Phát triển Dự án Cá nhân</h4>
+                                <p class="timeline-org">Full-Stack &amp; Embedded Systems</p>
+                                <p class="timeline-desc">Xây dựng hệ thống giám sát cảnh báo IoT thời gian thực và mô hình phân loại dữ liệu tự động bằng Python.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CỘT PHẢI: DỰ ÁN TIÊU BIỂU & THÔNG TIN BỔ SUNG -->
+                    <div class="cv-right-col">
+                        <!-- Khối Dự án tiêu biểu (Bổ sung 3 dự án doanh nghiệp + Giữ nguyên 3 dự án ban đầu) -->
+                        <div class="neon-card reveal-item" style="--delay: 0.25s;">
+                            <h3 class="cv-block-title"><i class='bx bx-folder-open'></i> Dự án Tiêu biểu</h3>
+                            <ul class="cv-list">
+                                <!-- DỰ ÁN BỔ SUNG 1 -->
+                                <li>
+                                    <strong>Hệ thống Quản trị Chuỗi cung ứng (Supply Chain ERP &amp; Warehouse):</strong>
+                                    <span>Java 11, Spring Boot, Spring Security, JPA/Hibernate, MySQL, ReactJS — Quản lý xuất/nhập kho, cảnh báo cận date, phân quyền RBAC và tối ưu truy vấn báo cáo &lt; 3s.</span>
+                                </li>
+                                <!-- DỰ ÁN BỔ SUNG 2 -->
+                                <li>
+                                    <strong>Hệ thống Chăm sóc Khách hàng đa kênh (Omnichannel CRM):</strong>
+                                    <span>Java Spring Boot, MySQL, REST API, WebSocket — Đồng bộ dữ liệu E-commerce, gửi Email tự động theo chiến dịch và thông báo Realtime cho đội ngũ Sale.</span>
+                                </li>
+                                <!-- DỰ ÁN BỔ SUNG 3 -->
+                                <li>
+                                    <strong>Hệ thống AI Phân tích hình ảnh lỗi trên băng chuyền:</strong>
+                                    <span>Python, YOLOv8, OpenCV, FastAPI — Fine-tune mô hình nhận diện khuyết tật sản phẩm từ camera công nghiệp, tối ưu tiền xử lý ảnh giữ vững FPS 24/7.</span>
+                                </li>
+
+                                <!-- 3 DỰ ÁN ĐÃ CÓ TỪ ĐẦU -->
+                                <li>
+                                    <strong>Hệ thống Giám sát Nhiệt độ &amp; Cảnh báo IoT:</strong>
+                                    <span>ESP8266, cảm biến DHT11, module 4G gửi cảnh báo tự động và đồng bộ dữ liệu đám mây.</span>
+                                </li>
+                                <li>
+                                    <strong>Mô hình Phân loại Email Rác (Machine Learning):</strong>
+                                    <span>So sánh Random Forest, Naive Bayes và XGBoost trên bộ dữ liệu thực tế đạt độ chính xác cao.</span>
+                                </li>
+                                <li>
+                                    <strong>Personal Tech Portfolio Website:</strong>
+                                    <span>Thiết kế giao diện tương tác Cyber-Tech thuần HTML, CSS, JavaScript tối ưu tốc độ tải.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Khối Công cụ, Chứng chỉ & Kỹ năng Bổ trợ -->
+                        <div class="neon-card reveal-item" style="--delay: 0.35s;">
+                            <h3 class="cv-block-title"><i class='bx bx-award'></i> Công cụ, Chứng chỉ &amp; Kỹ năng Bổ trợ</h3>
+                            <div class="cv-meta-grid">
+                                <!-- BỔ SUNG CÔNG NGHỆ & DEVOPS -->
+                                <div>
+                                    <span class="meta-label">Công nghệ &amp; DevOps:</span>
+                                    <p>Java (11/17), Spring Security, JPA/Hibernate, ReactJS, SQL Server, Redis, YOLOv8, OpenCV, FastAPI, Linux, JWT, Agile/Scrum, Jira</p>
+                                </div>
+                                <!-- GIỮ NGUYÊN CÔNG CỤ CŨ -->
+                                <div>
+                                    <span class="meta-label">Công cụ:</span>
+                                    <p>IntelliJ IDEA, VS Code, Git/GitHub, Postman, Google Colab</p>
+                                </div>
+                                <!-- BỔ SUNG CHỨNG CHỈ -->
+                                <div>
+                                    <span class="meta-label">Chứng chỉ:</span>
+                                    <p>Chứng chỉ Google IT Support (Coursera - 2024) &bull; Tiếng Anh: Aptis B2</p>
+                                </div>
+                                <!-- GIỮ NGUYÊN NGOẠI NGỮ CŨ -->
+                                <div>
+                                    <span class="meta-label">Ngoại ngữ:</span>
+                                    <p>Tiếng Anh đọc hiểu tài liệu kỹ thuật &amp; viết báo cáo chuyên ngành</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANG 4: SỞ THÍCH BẢN THÂN -->
+        <section class="page-section" id="hobbies">
+            <div class="container hobbies-container">
+                <!-- Tiêu đề nằm góc trên bên phải -->
+                <div class="section-header hobbies-top-right reveal-item" style="--delay: 0.05s;">
+                    <span class="section-tag">03 // INTERESTS</span>
+                    <h2 class="section-title">Sở thích <span class="neon-text">Cá nhân</span></h2>
+                    <p class="section-subtitle" id="hobby-hint">Nhấp vào từng thẻ sở thích để mở rộng xem chi tiết</p>
+                </div>
+
+                <!-- Vùng chứa 4 thẻ sở thích tương tác -->
+                <div class="hobbies-grid" id="hobbies-grid">
+
+                    <!-- [THAY THẾ]: Ô SỞ THÍCH 1 - GAMING -->
+                    <div class="neon-card hobby-card has-gallery reveal-item" style="--delay: 0.12s;" data-hobby="gaming">
+                        <div class="hobby-left">
+                            <div class="hobby-summary">
+                                <div class="card-icon"><i class='bx bx-joystick'></i></div>
+                                <div class="hobby-info">
+                                    <div class="hobby-title-bar">
+                                        <h3>Gaming &amp; Esports</h3>
+                                        <span class="expand-badge"><i class='bx bx-images'></i> Xem ảnh</span>
+                                    </div>
+                                    <p>Thư giãn với các tựa game chiến thuật, nhập vai và khám phá cơ chế thiết kế thế giới game.</p>
+                                </div>
+                                <button type="button" class="btn-close-hobby" aria-label="Quay lại">
+                                    <i class='bx bx-arrow-back'></i> Quay lại
+                                </button>
+                            </div>
+
+                            <div class="hobby-text-detail">
+                                <p class="detail-desc">
+                                    Ngoài giờ lập trình, tôi thường giải trí với các tựa game đòi hỏi tư duy chiến thuật, phản xạ nhanh 
+                                    và có cốt truyện chiều sâu, những tựa game fps với nhịp độ nhanh, đồ hoạ tốt, các tựa game phản xạ
+                                    . 
+                                </p>
+                                <div class="tech-tags">
+                                    <span>Chiến thuật &amp; FPS</span>
+                                    <span>Action RPG</span>
+                                    <span>Rhythm game</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hobby-gallery">
+                            <div class="hobby-photo" onclick="openLightbox(this, event)">
+                                <img src="images/valorant.jpg" alt="Game 1">
+                                <div class="photo-caption">
+                                    <strong>Valorant</strong>
+                                    <span>FPS / Competitive</span>
+                                </div>
+                            </div>
+
+                            <div class="hobby-photo" onclick="openLightbox(this, event)">
+                                <img src="images/osu.jpg" alt="Game 2">
+                                <div class="photo-caption">
+                                    <strong>Osu</strong>
+                                    <span>rhythm game</span>
+                                </div>
+                            </div>
+
+                            <div class="hobby-photo" onclick="openLightbox(this, event)">
+                                <img src="images/tft.jpg" alt="Game 3">
+                                <div class="photo-caption">
+                                    <strong>TFT</strong>
+                                    <span>Strategy / MOBA</span>
+                                </div>
+                            </div>
+
+                            <div class="hobby-photo" onclick="openLightbox(this, event)">
+                                <img src="images/sifu.jpg" alt="Game 4">
+                                <div class="photo-caption">
+                                    <strong>Sifu</strong>
+                                    <span>Fighting Game</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- [THAY THẾ]: Ô SỞ THÍCH 2 - ANIME & COSPLAY -->
+                    <div class="neon-card hobby-card has-gallery reveal-item" style="--delay: 0.2s;" data-hobby="cosplay">
+                        <div class="hobby-left">
+                            <div class="hobby-summary">
+                                <div class="card-icon"><i class='bx bx-mask'></i></div>
+                                <div class="hobby-info">
+                                    <div class="hobby-title-bar">
+                                        <h3>Văn hóa Anime &amp; Cosplay</h3>
+                                        <span class="expand-badge"><i class='bx bx-images'></i> Xem ảnh</span>
+                                    </div>
+                                    <p>Hóa thân thành các nhân vật yêu thích, tham gia sự kiện cộng đồng và sáng tạo trang phục, đạo cụ.</p>
+                                </div>
+                                <button type="button" class="btn-close-hobby" aria-label="Quay lại">
+                                    <i class='bx bx-arrow-back'></i> Quay lại
+                                </button>
+                            </div>
+
+                            <div class="hobby-text-detail">
+                                <p class="detail-desc">
+                                    Một góc lưu giữ những khoảnh khắc hóa thân tại các sự kiện lễ hội (Fes) và buổi chụp concept. 
+                                    Nhấp vào từng ảnh để phóng to.
+                                </p>
+                                <div class="tech-tags">
+                                    <span>Cosplay Concept</span>
+                                    <span>Fes &amp; Event</span>
+                                    <span>Prop Crafting</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hobby-gallery">
+                            <div class="hobby-photo" onclick="openLightbox(this, event)">
+                                <img src="images/cos1.jpg" alt="Cosplay 1">
+                                <div class="photo-caption">
+                                    <strong>Jett</strong>
+                                    <span>Valorant</span>
+                                </div>
+                            </div>
+
+                            <div class="hobby-photo" onclick="openLightbox(this, event)">
+                                <img src="images/cos2.jpg" alt="Cosplay 2">
+                                <div class="photo-caption">
+                                    <strong>Jett & Gecko</strong>
+                                    <span>Valorant</span>
+                                </div>
+                            </div>
+
+                            <div class="hobby-photo" onclick="openLightbox(this, event)">
+                                <img src="images/cos3.jpg" alt="Cosplay 3">
+                                <div class="photo-caption">
+                                    <strong>Kirara Hoshi</strong>
+                                    <span>Jujutsu Kaisen</span>
+                                </div>
+                            </div>
+
+                            <div class="hobby-photo" onclick="openLightbox(this, event)">
+                                <img src="images/cos4.jpg" alt="Cosplay 4">
+                                <div class="photo-caption">
+                                    <strong>Osaragi</strong>
+                                    <span>Sakamoto Days</span>
+                                </div>
+                            </div>
+                            <div class="hobby-photo" onclick="openLightbox(this, event)">
+                                <img src="images/cos5.jpg" alt="Cosplay 4">
+                                <div class="photo-caption">
+                                    <strong>Osaragi</strong>
+                                    <span>Sakamoto Days</span>
+                                </div>
+                            </div>
+                            <div class="hobby-photo" onclick="openLightbox(this, event)">
+                                <img src="images/cos7.jpg" alt="Cosplay 4">
+                                <div class="photo-caption">
+                                    <strong>Hội Hề</strong>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- [THAY THẾ]: Ô SỞ THÍCH 3 - DIY PHẦN CỨNG -->
+                    <div class="neon-card hobby-card reveal-item" style="--delay: 0.28s;" data-hobby="diy">
+                        <div class="hobby-left">
+                            <div class="hobby-summary">
+                                <div class="card-icon"><i class='bx bx-microchip'></i></div>
+                                <div class="hobby-info">
+                                    <div class="hobby-title-bar">
+                                        <h3>DIY Phần cứng &amp; Gadget</h3>
+                                        <span class="expand-badge"><i class='bx bx-expand-alt'></i> Chi tiết</span>
+                                    </div>
+                                    <p>Tự tay lắp ráp mạch điện tử mini, vọc vạch thiết bị công nghệ mới và tối ưu góc làm việc.</p>
+                                </div>
+                                <button type="button" class="btn-close-hobby" aria-label="Quay lại">
+                                    <i class='bx bx-arrow-back'></i> Quay lại
+                                </button>
+                            </div>
+
+                            <div class="hobby-text-detail">
+                                <p class="detail-desc">
+                                    Tôi thích tự thiết kế sơ đồ mạch, hàn linh kiện và lập trình cho các thiết bị tự động hóa nhỏ gọn trên bàn làm việc 
+                                    như màn hình hiển thị thông số hệ thống, đèn LED đồng bộ và các module cảm biến thông minh.
+                                </p>
+                                <div class="tech-tags">
+                                    <span>Vi điều khiển: ESP32 / PIC / STM32</span>
+                                    <span>Mô phỏng: Proteus &amp; Multisim</span>
+                                    <span>Custom Setup &amp; Modding</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- [THAY THẾ]: Ô SỞ THÍCH 4 - ÂM NHẠC & ÂM THANH -->
+                    <div class="neon-card hobby-card reveal-item" style="--delay: 0.36s;" data-hobby="audio">
+                        <div class="hobby-left">
+                            <div class="hobby-summary">
+                                <div class="card-icon"><i class='bx bx-headphone'></i></div>
+                                <div class="hobby-info">
+                                    <div class="hobby-title-bar">
+                                        <h3>Âm nhạc &amp; Tinh chỉnh Âm thanh</h3>
+                                        <span class="expand-badge"><i class='bx bx-expand-alt'></i> Chi tiết</span>
+                                    </div>
+                                    <p>Nghe nhạc điện tử/lofi khi lập trình và trải nghiệm, tinh chỉnh chất âm trên các thiết bị tai nghe IEM.</p>
+                                </div>
+                                <button type="button" class="btn-close-hobby" aria-label="Quay lại">
+                                    <i class='bx bx-arrow-back'></i> Quay lại
+                                </button>
+                            </div>
+
+                            <div class="hobby-text-detail">
+                                <p class="detail-desc">
+                                    Âm nhạc giúp tôi duy trì sự tập trung cao độ khi viết code. Bên cạnh đó, tôi có hứng thú tìm hiểu về dải tần âm thanh, 
+                                    phối ghép các dòng tai nghe In-Ear Monitor (IEM) và tinh chỉnh Equalizer theo từng thể loại nhạc.
+                                </p>
+                                <div class="tech-tags">
+                                    <span>Thể loại: Synthwave / Lofi / J-Pop / OST</span>
+                                    <span>Thiết bị: In-Ear Monitors (IEM) &amp; DAC</span>
+                                    <span>EQ Tuning</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANG 5: THÔNG TIN LIÊN HỆ (CHÂN TRANG / FOOTER) -->
+        <section class="page-section footer-section" id="contact">
+            <footer class="container footer-wrapper">
+                <div class="section-header reveal-item" style="--delay: 0.05s;">
+                    <span class="section-tag">04 // CONNECT</span>
+                    <h2 class="section-title">Thông tin <span class="neon-text">Liên hệ</span></h2>
+                    <p class="section-subtitle">Sẵn sàng trao đổi về dự án công nghệ, công việc hoặc giao lưu sở thích chung.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- [THAY THẾ]: Email của bạn -->
+                    <div class="neon-card contact-card reveal-item" style="--delay: 0.15s;" onclick="copyEmail('daodinhtrung124@gmail.com')">
+                        <i class='bx bx-envelope'></i>
+                        <h4>Email</h4>
+                        <p id="email-text">daodinhtrung124@gmail.com</p>
+                    </div>
+
+                    <!-- [THAY THẾ]: Link GitHub của bạn -->
+                    <a href="https://github.com/daodinhtrung" target="_blank" rel="noopener" class="neon-card contact-card reveal-item" style="--delay: 0.25s;">
+                        <i class='bx bxl-github'></i>
+                        <h4>GitHub</h4>
+                        <p>github.com/daodinhtrung</p>
+                    </a>
+
+                    <!-- [THAY THẾ]: Link Facebook của bạn -->
+                    <a href="https://facebook.com/zhuangya204" target="_blank" rel="noopener" class="neon-card contact-card reveal-item" style="--delay: 0.35s;">
+                        <i class='bx bxl-facebook-circle'></i>
+                        <h4>Facebook</h4>
+                        <p>fb.com/zhuangya204</p>
+                    </a>
+
+                    <!-- [THAY THẾ]: Discord của bạn -->
+                    <div class="neon-card contact-card reveal-item" style="--delay: 0.45s;">
+                        <i class='bx bxl-discord-alt'></i>
+                        <h4>Discord</h4>
+                        <p>yazhuang04</p>
+                    </div>
+                </div>
+
+                <!-- Thanh bản quyền cuối chân trang -->
+                <div class="footer-bottom reveal-item" style="--delay: 0.5s;">
+                    <!-- [THAY THẾ]: Tên bản quyền của bạn -->
+                    <p>&copy; 2026 <span>Đào Đình Trung</span>. Built with HTML, CSS &amp; JS.</p>
+                    <a href="#about" class="back-top-btn" title="Về đầu trang">
+                        <i class='bx bx-up-arrow-alt'></i> Lên đầu trang
+                    </a>
+                </div>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- Hộp thoại phóng to ảnh (Lightbox) -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Phóng to ảnh">
+        <p id="lightbox-caption"></p>
+    </div>
+
+    <!-- Thông báo nhỏ khi copy email -->
+    <div id="toast" class="toast">Đã sao chép địa chỉ Email!</div>
+
+    <!-- Liên kết file JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
