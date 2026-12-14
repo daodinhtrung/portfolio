@@ -66,13 +66,10 @@
                 <div class="hero-text reveal-item" style="--delay: 0.1s;">
                     <span class="tech-badge"><i class='bx bx-terminal'></i> SYSTEM // ONLINE</span>
                     
-                    <!-- [THAY THẾ]: Họ và tên của bạn -->
                     <h1 class="hero-title">Xin chào, tôi là <br><span class="neon-text">Đào Đình Trung</span></h1>
                     
-                    <!-- [THAY THẾ]: Chức danh / Định hướng công nghệ -->
                     <p class="hero-role">&gt; Software Engineer &bull; Back-End &bull; Front-End &bull; AI</p>
                     
-                    <!-- [THAY THẾ]: Vài dòng giới thiệu về bản thân bạn -->
                     <p class="hero-desc">
                         Tôi là một người đam mê công nghệ, yêu thích việc xây dựng các hệ thống phần mềm hiệu năng cao, 
                         giao diện trực quan và ứng dụng trí tuệ nhân tạo vào giải quyết các bài toán thực tế.
@@ -86,7 +83,6 @@
 
                 <div class="hero-visual reveal-item" style="--delay: 0.25s;">
                     <div class="avatar-frame neon-card">
-                        <!-- [THAY THẾ]: Đường dẫn ảnh đại diện của bạn -->
                         <img src="images/avt2.JPEG" alt="Ảnh đại diện">
                         <div class="frame-corner top-left"></div>
                         <div class="frame-corner bottom-right"></div>
@@ -154,7 +150,7 @@
             </div>
         </section>
 
-        <!-- TRANG 3: CV CÁ NHÂN -->
+        <!-- TRANG 3: CV CÁ NHÂN (TOÀN BỘ NỘI DUNG ĐÓNG TRONG 1 KHUNG THỐNG NHẤT) -->
         <section class="page-section" id="cv">
             <div class="container cv-container">
                 <div class="section-header cv-header-row reveal-item" style="--delay: 0.05s;">
@@ -167,129 +163,135 @@
                     </a>
                 </div>
 
-                <!-- TÓM TẮT CHUYÊN MÔN -->
-                <div class="neon-card cv-summary-box reveal-item" style="--delay: 0.1s;">
-                    <div class="cv-summary-head">
-                        <span class="cv-role-badge"><i class='bx bx-badge-check'></i> Kỹ sư Fullstack (Java) &amp; AI (Middle Level)</span>
-                        <span class="cv-exp-badge">&gt; 2.5 năm kinh nghiệm thực tế</span>
+                <!-- 1 KHUNG DUY NHẤT CHỨA TOÀN BỘ NỘI DUNG CV -->
+                <div class="neon-card cv-unified-card reveal-item" style="--delay: 0.12s;">
+                    
+                    <!-- PHẦN 1: TÓM TẮT CHUYÊN MÔN -->
+                    <div class="cv-summary-section">
+                        <div class="cv-summary-head">
+                            <span class="cv-role-badge"><i class='bx bx-badge-check'></i> Kỹ sư Fullstack (Java) &amp; AI (Middle Level)</span>
+                            <span class="cv-exp-badge">&gt; 2.5 năm kinh nghiệm thực tế</span>
+                        </div>
+                        <p>
+                            Kỹ sư Fullstack với hơn 2.5 năm kinh nghiệm làm việc thực tế tại các công ty Outsource/Product, tập trung phát triển hệ thống doanh nghiệp sử dụng 
+                            <strong>Java Spring Boot</strong> và <strong>ReactJS</strong>. Có khả năng đảm nhiệm linh hoạt cả Frontend, Backend và xử lý các bài toán tích hợp AI 
+                            (<strong>Computer Vision</strong>); nắm vững tư duy thiết kế kiến trúc hệ thống, tối ưu hóa Database và áp dụng quy trình Agile/Scrum chặt chẽ.
+                        </p>
                     </div>
-                    <p>
-                        Kỹ sư Fullstack với hơn 2.5 năm kinh nghiệm làm việc thực tế tại các công ty Outsource/Product, tập trung phát triển hệ thống doanh nghiệp sử dụng 
-                        <strong>Java Spring Boot</strong> và <strong>ReactJS</strong>. Có khả năng đảm nhiệm linh hoạt cả Frontend, Backend và xử lý các bài toán tích hợp AI 
-                        (<strong>Computer Vision</strong>); nắm vững tư duy thiết kế kiến trúc hệ thống, tối ưu hóa Database và áp dụng quy trình Agile/Scrum chặt chẽ.
-                    </p>
-                </div>
 
-                <div class="cv-grid">
-                    <!-- CỘT TRÁI: QUÁ TRÌNH HỌC TẬP & KINH NGHIỆM -->
-                    <div class="neon-card cv-timeline-card reveal-item" style="--delay: 0.15s;">
-                        <h3 class="cv-block-title"><i class='bx bx-briefcase-alt-2'></i> Kinh nghiệm &amp; Học vấn</h3>
-                        
-                        <div class="timeline">
-                            <div class="timeline-item">
-                                <span class="timeline-date">01/2025 — Hiện tại</span>
-                                <h4>Java Fullstack Developer</h4>
-                                <p class="timeline-org">Công ty TNHH NDK Software</p>
-                                <p class="timeline-desc">
-                                    Phát triển hệ thống ERP quản trị chuỗi cung ứng &amp; kho vận (Team 8 người). Xây dựng bảo mật phân quyền RBAC bằng Spring Security + JWT, 
-                                    Dashboard ReactJS, viết tài liệu Swagger API và tối ưu Index/N+1 Query giúp giảm thời gian xuất báo cáo cuối tháng từ 30s xuống dưới 3s.
-                                </p>
+                    <!-- PHẦN 2: NỘI DUNG CHI TIẾT (CHIA 2 CỘT TRÊN MÁY TÍNH, XẾP LIỀN MẠCH TRÊN ĐIỆN THOẠI) -->
+                    <div class="cv-body-grid">
+                        <!-- CỘT TRÁI: KINH NGHIỆM & HỌC VẤN -->
+                        <div class="cv-col-left">
+                            <h3 class="cv-block-title"><i class='bx bx-briefcase-alt-2'></i> Kinh nghiệm &amp; Học vấn</h3>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <span class="timeline-date">01/2025 — Hiện tại</span>
+                                    <h4>Java Fullstack Developer</h4>
+                                    <p class="timeline-org">Công ty TNHH NDK Software</p>
+                                    <p class="timeline-desc">
+                                        Phát triển hệ thống ERP quản trị chuỗi cung ứng &amp; kho vận (Team 8 người). Xây dựng bảo mật phân quyền RBAC bằng Spring Security + JWT, 
+                                        Dashboard ReactJS, viết tài liệu Swagger API và tối ưu Index/N+1 Query giúp giảm thời gian xuất báo cáo cuối tháng từ 30s xuống dưới 3s.
+                                    </p>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <span class="timeline-date">05/2023 — 12/2024</span>
+                                    <h4>Backend &amp; AI Engineer</h4>
+                                    <p class="timeline-org">Công ty Cổ phần Công nghệ Rikkeisoft</p>
+                                    <p class="timeline-desc">
+                                        Phát triển nền tảng Omnichannel CRM (Spring Boot, MySQL, WebSocket, Java Mail Sender) và hệ thống AI phân tích hình ảnh lỗi sản phẩm trên băng chuyền 24/7 
+                                        (Python, YOLOv8, OpenCV, FastAPI).
+                                    </p>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <span class="timeline-date">02/2026 — Hiện tại</span>
+                                    <h4>Back-End Developer Intern</h4>
+                                    <p class="timeline-org">Tên Công Ty / Tổ Chức</p>
+                                    <p class="timeline-desc">Phát triển và kiểm thử RESTful API với Java Spring Boot, thiết kế cơ sở dữ liệu MySQL và tối ưu luồng xử lý nghiệp vụ.</p>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <span class="timeline-date">Đại học</span>
+                                    <h4>Cử nhân Tin học và Kỹ thuật Máy tính</h4>
+                                    <p class="timeline-org">Trường Quốc tế - Đại học Quốc gia Hà Nội</p>
+                                    <p class="timeline-desc">Đào tạo chuyên sâu về khoa học máy tính, kỹ thuật phần mềm, hệ thống thông tin và ứng dụng trí tuệ nhân tạo.</p>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <span class="timeline-date">2023 — 2027</span>
+                                    <h4>Sinh viên Công nghệ Thông tin / Hệ thống</h4>
+                                    <p class="timeline-org">Tên Trường Đại Học của bạn</p>
+                                    <p class="timeline-desc">Tập trung vào lập trình hướng đối tượng, kiến trúc phần mềm, hệ thống nhúng IoT và học máy ứng dụng.</p>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <span class="timeline-date">2025 — 2026</span>
+                                    <h4>Nghiên cứu &amp; Phát triển Dự án Cá nhân</h4>
+                                    <p class="timeline-org">Full-Stack &amp; Embedded Systems</p>
+                                    <p class="timeline-desc">Xây dựng hệ thống giám sát cảnh báo IoT thời gian thực và mô hình phân loại dữ liệu tự động bằng Python.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CỘT PHẢI: DỰ ÁN TIÊU BIỂU & THÔNG TIN BỔ SUNG -->
+                        <div class="cv-col-right">
+                            <div class="cv-sub-section">
+                                <h3 class="cv-block-title"><i class='bx bx-folder-open'></i> Dự án Tiêu biểu</h3>
+                                <ul class="cv-list">
+                                    <li>
+                                        <strong>Hệ thống Quản trị Chuỗi cung ứng (Supply Chain ERP &amp; Warehouse):</strong>
+                                        <span>Java 11, Spring Boot, Spring Security, JPA/Hibernate, MySQL, ReactJS — Quản lý xuất/nhập kho, cảnh báo cận date, phân quyền RBAC và tối ưu truy vấn báo cáo &lt; 3s.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Hệ thống Chăm sóc Khách hàng đa kênh (Omnichannel CRM):</strong>
+                                        <span>Java Spring Boot, MySQL, REST API, WebSocket — Đồng bộ dữ liệu E-commerce, gửi Email tự động theo chiến dịch và thông báo Realtime cho đội ngũ Sale.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Hệ thống AI Phân tích hình ảnh lỗi trên băng chuyền:</strong>
+                                        <span>Python, YOLOv8, OpenCV, FastAPI — Fine-tune mô hình nhận diện khuyết tật sản phẩm từ camera công nghiệp, tối ưu tiền xử lý ảnh giữ vững FPS 24/7.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Hệ thống Giám sát Nhiệt độ &amp; Cảnh báo IoT:</strong>
+                                        <span>ESP8266, cảm biến DHT11, module 4G gửi cảnh báo tự động và đồng bộ dữ liệu đám mây.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Mô hình Phân loại Email Rác (Machine Learning):</strong>
+                                        <span>So sánh Random Forest, Naive Bayes và XGBoost trên bộ dữ liệu thực tế đạt độ chính xác cao.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Personal Tech Portfolio Website:</strong>
+                                        <span>Thiết kế giao diện tương tác Cyber-Tech thuần HTML, CSS, JavaScript tối ưu tốc độ tải.</span>
+                                    </li>
+                                </ul>
                             </div>
 
-                            <div class="timeline-item">
-                                <span class="timeline-date">05/2023 — 12/2024</span>
-                                <h4>Backend &amp; AI Engineer</h4>
-                                <p class="timeline-org">Công ty Cổ phần Công nghệ Rikkeisoft</p>
-                                <p class="timeline-desc">
-                                    Phát triển nền tảng Omnichannel CRM (Spring Boot, MySQL, WebSocket, Java Mail Sender) và hệ thống AI phân tích hình ảnh lỗi sản phẩm trên băng chuyền 24/7 
-                                    (Python, YOLOv8, OpenCV, FastAPI).
-                                </p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <span class="timeline-date">02/2026 — Hiện tại</span>
-                                <h4>Back-End Developer Intern</h4>
-                                <p class="timeline-org">Tên Công Ty / Tổ Chức</p>
-                                <p class="timeline-desc">Phát triển và kiểm thử RESTful API với Java Spring Boot, thiết kế cơ sở dữ liệu MySQL và tối ưu luồng xử lý nghiệp vụ.</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <span class="timeline-date">Đại học</span>
-                                <h4>Cử nhân Tin học và Kỹ thuật Máy tính</h4>
-                                <p class="timeline-org">Trường Quốc tế - Đại học Quốc gia Hà Nội</p>
-                                <p class="timeline-desc">Đào tạo chuyên sâu về khoa học máy tính, kỹ thuật phần mềm, hệ thống thông tin và ứng dụng trí tuệ nhân tạo.</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <span class="timeline-date">2023 — 2027</span>
-                                <h4>Sinh viên Công nghệ Thông tin / Hệ thống</h4>
-                                <p class="timeline-org">Tên Trường Đại Học của bạn</p>
-                                <p class="timeline-desc">Tập trung vào lập trình hướng đối tượng, kiến trúc phần mềm, hệ thống nhúng IoT và học máy ứng dụng.</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <span class="timeline-date">2025 — 2026</span>
-                                <h4>Nghiên cứu &amp; Phát triển Dự án Cá nhân</h4>
-                                <p class="timeline-org">Full-Stack &amp; Embedded Systems</p>
-                                <p class="timeline-desc">Xây dựng hệ thống giám sát cảnh báo IoT thời gian thực và mô hình phân loại dữ liệu tự động bằng Python.</p>
+                            <div class="cv-sub-section cv-sub-divider">
+                                <h3 class="cv-block-title"><i class='bx bx-award'></i> Công cụ, Chứng chỉ &amp; Kỹ năng Bổ trợ</h3>
+                                <div class="cv-meta-grid">
+                                    <div>
+                                        <span class="meta-label">Công nghệ &amp; DevOps:</span>
+                                        <p>Java (11/17), Spring Security, JPA/Hibernate, ReactJS, SQL Server, Redis, YOLOv8, OpenCV, FastAPI, Linux, JWT, Agile/Scrum, Jira</p>
+                                    </div>
+                                    <div>
+                                        <span class="meta-label">Công cụ:</span>
+                                        <p>IntelliJ IDEA, VS Code, Git/GitHub, Postman, Google Colab</p>
+                                    </div>
+                                    <div>
+                                        <span class="meta-label">Chứng chỉ:</span>
+                                        <p>Chứng chỉ Google IT Support (Coursera - 2024) &bull; Tiếng Anh: Aptis B2</p>
+                                    </div>
+                                    <div>
+                                        <span class="meta-label">Ngoại ngữ:</span>
+                                        <p>Tiếng Anh đọc hiểu tài liệu kỹ thuật &amp; viết báo cáo chuyên ngành</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- CỘT PHẢI: DỰ ÁN TIÊU BIỂU & THÔNG TIN BỔ SUNG -->
-                    <div class="cv-right-col">
-                        <div class="neon-card reveal-item" style="--delay: 0.25s;">
-                            <h3 class="cv-block-title"><i class='bx bx-folder-open'></i> Dự án Tiêu biểu</h3>
-                            <ul class="cv-list">
-                                <li>
-                                    <strong>Hệ thống Quản trị Chuỗi cung ứng (Supply Chain ERP &amp; Warehouse):</strong>
-                                    <span>Java 11, Spring Boot, Spring Security, JPA/Hibernate, MySQL, ReactJS — Quản lý xuất/nhập kho, cảnh báo cận date, phân quyền RBAC và tối ưu truy vấn báo cáo &lt; 3s.</span>
-                                </li>
-                                <li>
-                                    <strong>Hệ thống Chăm sóc Khách hàng đa kênh (Omnichannel CRM):</strong>
-                                    <span>Java Spring Boot, MySQL, REST API, WebSocket — Đồng bộ dữ liệu E-commerce, gửi Email tự động theo chiến dịch và thông báo Realtime cho đội ngũ Sale.</span>
-                                </li>
-                                <li>
-                                    <strong>Hệ thống AI Phân tích hình ảnh lỗi trên băng chuyền:</strong>
-                                    <span>Python, YOLOv8, OpenCV, FastAPI — Fine-tune mô hình nhận diện khuyết tật sản phẩm từ camera công nghiệp, tối ưu tiền xử lý ảnh giữ vững FPS 24/7.</span>
-                                </li>
-                                <li>
-                                    <strong>Hệ thống Giám sát Nhiệt độ &amp; Cảnh báo IoT:</strong>
-                                    <span>ESP8266, cảm biến DHT11, module 4G gửi cảnh báo tự động và đồng bộ dữ liệu đám mây.</span>
-                                </li>
-                                <li>
-                                    <strong>Mô hình Phân loại Email Rác (Machine Learning):</strong>
-                                    <span>So sánh Random Forest, Naive Bayes và XGBoost trên bộ dữ liệu thực tế đạt độ chính xác cao.</span>
-                                </li>
-                                <li>
-                                    <strong>Personal Tech Portfolio Website:</strong>
-                                    <span>Thiết kế giao diện tương tác Cyber-Tech thuần HTML, CSS, JavaScript tối ưu tốc độ tải.</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="neon-card reveal-item" style="--delay: 0.35s;">
-                            <h3 class="cv-block-title"><i class='bx bx-award'></i> Công cụ, Chứng chỉ &amp; Kỹ năng Bổ trợ</h3>
-                            <div class="cv-meta-grid">
-                                <div>
-                                    <span class="meta-label">Công nghệ &amp; DevOps:</span>
-                                    <p>Java (11/17), Spring Security, JPA/Hibernate, ReactJS, SQL Server, Redis, YOLOv8, OpenCV, FastAPI, Linux, JWT, Agile/Scrum, Jira</p>
-                                </div>
-                                <div>
-                                    <span class="meta-label">Công cụ:</span>
-                                    <p>IntelliJ IDEA, VS Code, Git/GitHub, Postman, Google Colab</p>
-                                </div>
-                                <div>
-                                    <span class="meta-label">Chứng chỉ:</span>
-                                    <p>Chứng chỉ Google IT Support (Coursera - 2024) &bull; Tiếng Anh: Aptis B2</p>
-                                </div>
-                                <div>
-                                    <span class="meta-label">Ngoại ngữ:</span>
-                                    <p>Tiếng Anh đọc hiểu tài liệu kỹ thuật &amp; viết báo cáo chuyên ngành</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -297,14 +299,12 @@
         <!-- TRANG 4: SỞ THÍCH BẢN THÂN -->
         <section class="page-section" id="hobbies">
             <div class="container hobbies-container">
-                <!-- Tiêu đề nằm góc trên bên phải -->
                 <div class="section-header hobbies-top-right reveal-item" style="--delay: 0.05s;">
                     <span class="section-tag">03 // INTERESTS</span>
                     <h2 class="section-title">Sở thích <span class="neon-text">Cá nhân</span></h2>
                     <p class="section-subtitle" id="hobby-hint">Nhấp vào từng thẻ sở thích để mở rộng xem chi tiết</p>
                 </div>
 
-                <!-- Vùng chứa 4 thẻ sở thích tương tác -->
                 <div class="hobbies-grid" id="hobbies-grid">
 
                     <!-- Ô SỞ THÍCH 1 - GAMING -->
@@ -379,10 +379,10 @@
                                 <div class="card-icon"><i class='bx bx-mask'></i></div>
                                 <div class="hobby-info">
                                     <div class="hobby-title-bar">
-                                        <h3>Văn hóa Anime &amp; Cosplay</h3>
+                                        <h3>Anime &amp; Cosplay</h3>
                                         <span class="expand-badge"><i class='bx bx-images'></i> Xem ảnh</span>
                                     </div>
-                                    <p>Hóa thân thành các nhân vật yêu thích, tham gia sự kiện cộng đồng và sáng tạo trang phục, đạo cụ.</p>
+                                    <p>Cosplay thành các nhân vật yêu thích trong phim và các tựa game yêu thích</p>
                                 </div>
                                 <button type="button" class="btn-close-hobby" aria-label="Quay lại">
                                     <i class='bx bx-arrow-back'></i> Quay lại
@@ -391,8 +391,8 @@
 
                             <div class="hobby-text-detail">
                                 <p class="detail-desc">
-                                    Một góc lưu giữ những khoảnh khắc hóa thân tại các sự kiện lễ hội (Fes) và buổi chụp concept. 
-                                    Nhấp vào từng ảnh để phóng to.
+                                    Một góc lưu giữ những khoảnh khắc cosplay tại các sự kiện lễ hội (Fes) và buổi chụp concept. 
+                                    
                                 </p>
                                 <div class="tech-tags">
                                     <span>Cosplay Concept</span>
@@ -484,7 +484,7 @@
                         </div>
                     </div>
 
-                    <!-- Ô SỞ THÍCH 4 - ÂM NHẠC & ÂM THANH (ĐÃ TÍCH HỢP GALLERY ẢNH NGHỆ SĨ) -->
+                    <!-- Ô SỞ THÍCH 4 - ÂM NHẠC & ÂM THANH -->
                     <div class="neon-card hobby-card has-gallery reveal-item" style="--delay: 0.36s;" data-hobby="audio">
                         <div class="hobby-left">
                             <div class="hobby-summary">
@@ -494,7 +494,7 @@
                                         <h3>Âm nhạc &amp; Tinh chỉnh Âm thanh</h3>
                                         <span class="expand-badge"><i class='bx bx-images'></i> Xem ảnh</span>
                                     </div>
-                                    <p>Nghe nhạc điện tử/lofi khi lập trình và trải nghiệm, tinh chỉnh chất âm trên các thiết bị tai nghe IEM.</p>
+                                    <p>Nghe nhạc điện tử/lofi khi lập trình và trải nghiệm, tinh chỉnh chất âm trên các thiết bị tai nghe .</p>
                                 </div>
                                 <button type="button" class="btn-close-hobby" aria-label="Quay lại">
                                     <i class='bx bx-arrow-back'></i> Quay lại
@@ -515,7 +515,6 @@
                             </div>
                         </div>
 
-                        <!-- [THAY THẾ]: Thư viện ảnh các nghệ sĩ / ban nhạc yêu thích (bỏ ảnh vào thư mục images/) -->
                         <div class="hobby-gallery">
                             <div class="hobby-photo" onclick="openLightbox(this, event)">
                                 <img src="images/ado.jpg" alt="Nghệ sĩ 1">
@@ -548,15 +547,17 @@
                                     <span>Indie | Alternative rock</span>
                                 </div>
                             </div>
+
                             <div class="hobby-photo" onclick="openLightbox(this, event)">
-                                <img src="images/truantfu.jpg" alt="Nghệ sĩ 4">
+                                <img src="images/truantfu.jpg" alt="Nghệ sĩ 5">
                                 <div class="photo-caption">
                                     <strong>Truant Fu</strong>
                                     <span>Indie | Rock</span>
                                 </div>
                             </div>
+
                             <div class="hobby-photo" onclick="openLightbox(this, event)">
-                                <img src="images/thinhsuy.jpg" alt="Nghệ sĩ 5">
+                                <img src="images/thinhsuy.jpg" alt="Nghệ sĩ 6">
                                 <div class="photo-caption">
                                     <strong>Thịnh Suy</strong>
                                     <span>Indie pop</span>
@@ -604,7 +605,6 @@
                     </div>
                 </div>
 
-                <!-- Thanh bản quyền cuối chân trang -->
                 <div class="footer-bottom reveal-item" style="--delay: 0.5s;">
                     <p>&copy; 2026 <span>Đào Đình Trung</span>. Built with HTML, CSS &amp; JS.</p>
                     <a href="#about" class="back-top-btn" title="Về đầu trang">

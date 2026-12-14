@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeIcon = document.getElementById('theme-icon');
     const menuToggle = document.getElementById('menu-toggle');
     const navbar = document.getElementById('navbar');
+    const snapContainer = document.getElementById('snap-container');
     const sections = document.querySelectorAll('.page-section');
     const navLinks = document.querySelectorAll('.nav-link');
     const dots = document.querySelectorAll('.dot');
@@ -38,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. TỰ ĐỘNG NHẬN DIỆN TỶ LỆ ẢNH NGANG / DỌC KHI THÊM ẢNH VÀO GALLERY
+    // 3. TỰ ĐỘNG NHẬN DIỆN TỶ LỆ ẢNH NGANG / DỌC TRONG GALLERY
     document.querySelectorAll('.hobby-photo img').forEach(img => {
         const markOrientation = () => {
             const parent = img.closest('.hobby-photo');
@@ -67,17 +68,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function expandHobbyCard(targetCard) {
         if (targetCard.classList.contains('is-expanded')) return;
 
-        // Ghi nhận vị trí ban đầu của thẻ trước khi mở rộng (First)
         const firstRect = targetCard.getBoundingClientRect();
 
-        // Kích hoạt trạng thái mở rộng toàn khung & ẩn 3 thẻ còn lại (Last)
         hobbiesGrid.classList.add('has-expanded');
         targetCard.classList.add('is-expanded');
         if (hobbyHint) {
             hobbyHint.textContent = 'Nhấn "Quay lại" hoặc phím Esc để xem toàn bộ 4 sở thích';
         }
 
-        // Tính độ lệch vị trí và tỷ lệ để tạo hiệu ứng phóng to mượt từ vị trí cũ (Invert)
         const lastRect = targetCard.getBoundingClientRect();
         const deltaX = firstRect.left - lastRect.left;
         const deltaY = firstRect.top - lastRect.top;
@@ -88,7 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
         targetCard.style.transition = 'none';
         targetCard.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY})`;
 
-        // Chạy hiệu ứng chuyển động mượt (Play)
         requestAnimationFrame(() => {
             targetCard.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
             targetCard.style.transform = 'translate(0, 0) scale(1, 1)';
@@ -108,14 +105,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const expandedCard = hobbiesGrid.querySelector('.hobby-card.is-expanded');
         if (!expandedCard) return;
 
-        // Đưa thanh cuộn bên trong thẻ về đầu trước khi đóng
         const gallery = expandedCard.querySelector('.hobby-gallery');
         const leftCol = expandedCard.querySelector('.hobby-left');
         if (gallery) gallery.scrollTop = 0;
         if (leftCol) leftCol.scrollTop = 0;
 
         if (!animate) {
-            // Reset tức thì khi lướt sang trang khác
             hobbiesGrid.classList.remove('has-expanded');
             expandedCard.classList.remove('is-expanded');
             expandedCard.style.transition = '';
@@ -174,10 +169,40 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 5. HIỆU ỨNG TRANSITION CHO TỪNG TRANG & TỰ RESET SỞ THÍCH KHI LƯỚT QUA TRANG KHÁC
+    // 5. CHUYỂN TRANG LIỀN MẠCH KHI CUỘN HẾT KHUNG CV TRÊN DESKTOP
+    const cvUnifiedCard = document.querySelector('.cv-unified-card');
+    if (cvUnifiedCard && snapContainer) {
+        let isAutoSnapping = false;
+        cvUnifiedCard.addEventListener('wheel', (e) => {
+            if (window.innerWidth <= 768) return;
+            const atTop = cvUnifiedCard.scrollTop <= 0;
+            const atBottom = cvUnifiedCard.scrollTop + cvUnifiedCard.clientHeight >= cvUnifiedCard.scrollHeight - 2;
+
+            if (e.deltaY > 0 && atBottom && !isAutoSnapping) {
+                isAutoSnapping = true;
+                document.getElementById('hobbies').scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => { isAutoSnapping = false; }, 700);
+            } else if (e.deltaY < 0 && atTop && !isAutoSnapping) {
+                isAutoSnapping = true;
+                document.getElementById('skills').scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => { isAutoSnapping = false; }, 700);
+            }
+        }, { passive: true });
+    }
+
+    // 6. HIỆU ỨNG TRANSITION CHO TỪNG TRANG & ĐỒNG BỘ THANH ĐIỀU HƯỚNG
+    function setActiveNav(id) {
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+        dots.forEach(dot => {
+            dot.classList.toggle('active', dot.dataset.target === id);
+        });
+    }
+
     const observerOptions = {
-        root: window.innerWidth > 768 ? document.getElementById('snap-container') : null,
-        threshold: 0.45
+        root: snapContainer,
+        threshold: [0.05, 0.25, 0.45]
     };
 
     const pageObserver = new IntersectionObserver((entries) => {
@@ -187,16 +212,20 @@ document.addEventListener('DOMContentLoaded', () => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('is-visible');
 
-                navLinks.forEach(link => {
-                    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
-                });
-                dots.forEach(dot => {
-                    dot.classList.toggle('active', dot.dataset.target === currentId);
-                });
+                if (window.innerWidth > 768) {
+                    if (entry.intersectionRatio >= 0.45) {
+                        setActiveNav(currentId);
+                    }
+                } else {
+                    const rect = entry.boundingClientRect;
+                    const midScreen = window.innerHeight * 0.45;
+                    if (rect.top <= midScreen && rect.bottom >= midScreen) {
+                        setActiveNav(currentId);
+                    }
+                }
             } else {
                 entry.target.classList.remove('is-visible');
 
-                // Khi lướt lên hoặc xuống rời khỏi trang Sở thích (#hobbies), tự động reset về lưới 4 ô cũ
                 if (currentId === 'hobbies') {
                     collapseHobbyCards(false);
                 }
@@ -205,6 +234,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }, observerOptions);
 
     sections.forEach(section => pageObserver.observe(section));
+
+    if (snapContainer) {
+        snapContainer.addEventListener('scroll', () => {
+            if (window.innerWidth <= 768) {
+                const midScreen = window.innerHeight * 0.45;
+                sections.forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= midScreen && rect.bottom >= midScreen) {
+                        setActiveNav(section.getAttribute('id'));
+                    }
+                });
+            }
+        }, { passive: true });
+    }
 
     // Hỗ trợ nhấn phím Escape để đóng Lightbox hoặc thu gọn thẻ Sở thích
     document.addEventListener('keydown', (e) => {
@@ -219,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// 6. PHÓNG TO ẢNH (LIGHTBOX)
+// 7. PHÓNG TO ẢNH (LIGHTBOX)
 function openLightbox(photoElement, event) {
     if (event) event.stopPropagation();
     const img = photoElement.querySelector('img');
@@ -236,7 +279,7 @@ function closeLightbox() {
     document.getElementById('lightbox').classList.remove('active');
 }
 
-// 7. SAO CHÉP NHANH ĐỊA CHỈ EMAIL Ở PHẦN LIÊN HỆ
+// 8. SAO CHÉP NHANH ĐỊA CHỈ EMAIL Ở PHẦN LIÊN HỆ
 function copyEmail(emailAddress) {
     navigator.clipboard.writeText(emailAddress).then(() => {
         const toast = document.getElementById('toast');
